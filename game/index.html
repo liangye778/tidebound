@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOSSILCRAFT — everything you build turns to stone</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="game-root">
+  <div id="viewport"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="panel crystal-panel">
+        <div class="panel-label">CORE CRYSTAL</div>
+        <div class="bar"><div id="crystalFill" class="bar-fill"></div></div>
+        <div class="crystal-meta"><span id="crystalState">Sound</span><span id="crystalTimer">—</span></div>
+      </div>
+      <div class="hud-clock">
+        <div id="dayLabel" class="day-label">DAY 1</div>
+        <div id="clockLabel" class="clock-label">0:00</div>
+        <div class="score-label">SCORE <b id="scoreValue">0</b></div>
+      </div>
+    </div>
+
+    <div id="warn" class="warn hidden"></div>
+    <div id="toast" class="toast"></div>
+
+    <div class="hud-bottom">
+      <div class="trace panel">
+        <div class="panel-label">FOSSIL TRACE</div>
+        <div class="trace-row">
+          <span id="traceArrow" class="trace-arrow">▲</span>
+          <span id="traceDist" class="trace-dist">—</span>
+        </div>
+        <div class="trace-sub"><span id="fossilCount">0</span> fossils found · <span id="shardCount">0</span> shards</div>
+      </div>
+      <div id="hotbar" class="hotbar"></div>
+      <div class="amber-box panel">
+        <div class="panel-label">AMBER</div>
+        <div id="amberCount" class="amber-count">0</div>
+        <div class="amber-sub">F: craft (2 shards)</div>
+      </div>
+    </div>
+
+    <div class="crosshair"></div>
+    <div id="hitLabel" class="hit-label"></div>
+    <div class="hint">LMB break · RMB place / coat · F craft amber · 1–5 pick block · Esc pause</div>
+  </div>
+
+  <div id="damage" class="damage"></div>
+
+  <div id="title" class="screen">
+    <div class="title-glow"></div>
+    <div class="title-inner">
+      <div class="eyebrow">A VOXEL FABLE OF ROOT, BONE &amp; AMBER</div>
+      <h1>FOSSIL<span>CRAFT</span></h1>
+      <p class="tagline">Everything you build begins to turn to stone.</p>
+      <p class="blurb">
+        The Core Crystal at the heart of the vale is weathering away. Mine the buried dead,
+        craft amber, and coat your works before time takes them. Keep the crystal alive
+        through five days.
+      </p>
+      <button id="startBtn" class="big-btn">Enter the Vale</button>
+      <div class="title-controls">
+        <span><b>WASD</b> move</span><span><b>Space</b> jump</span><span><b>Mouse</b> look</span>
+        <span><b>LMB</b> break</span><span><b>RMB</b> place / coat</span><span><b>F</b> craft amber</span>
+        <span><b>1–5</b> pick block</span><span><b>Esc</b> pause</span>
+      </div>
+      <div class="title-goal">GOAL · survive until <b>DAY 6</b> · SCORE = blocks placed + fossils + days</div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="modal">
+      <div class="eyebrow">TIME, PAUSED</div>
+      <h2>Paused</h2>
+      <p class="modal-note">The crystal holds its breath.</p>
+      <button id="resumeBtn" class="big-btn">Resume</button>
+      <button id="pauseRestartBtn" class="small-btn">Restart run</button>
+    </div>
+  </div>
+
+  <div id="fail" class="screen hidden">
+    <div class="modal fail-modal">
+      <div class="eyebrow">THE CRYSTAL HAS WEATHERED</div>
+      <h2>Turned to Sand</h2>
+      <p class="modal-note" id="failNote">The heart of the vale crumbles between your fingers.</p>
+      <div class="result-grid">
+        <div><span>SCORE</span><b id="failScore">0</b></div>
+        <div><span>BLOCKS PLACED</span><b id="failBlocks">0</b></div>
+        <div><span>FOSSILS</span><b id="failFossils">0</b></div>
+        <div><span>DAYS</span><b id="failDays">0</b></div>
+      </div>
+      <button id="failRestartBtn" class="big-btn">Try Another Vale</button>
+    </div>
+  </div>
+
+  <div id="win" class="screen hidden">
+    <div class="modal win-modal">
+      <div class="eyebrow">DAWN OF THE SIXTH DAY</div>
+      <h2>The Vale Endures</h2>
+      <p class="modal-note">Amber holds. Stone remembers. You outlasted the withering.</p>
+      <div class="result-grid">
+        <div><span>SCORE</span><b id="winScore">0</b></div>
+        <div><span>BLOCKS PLACED</span><b id="winBlocks">0</b></div>
+        <div><span>FOSSILS</span><b id="winFossils">0</b></div>
+        <div><span>DAYS</span><b id="winDays">0</b></div>
+      </div>
+      <button id="winRestartBtn" class="big-btn">Build Again</button>
+    </div>
+  </div>
+
+  <div id="loading" class="screen">
+    <div class="loading-inner">quarrying the vale…</div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/config.js"></script>
+<script src="src/textures.js"></script>
+<script src="src/noise.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/mesher.js"></script>
+<script src="src/raycast.js"></script>
+<script src="src/player.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
